@@ -112,12 +112,12 @@ full-rect `Control` whose script is `RushApp`. Most nodes are composed in code:
 
 ```text
 RushApp (root Control)
-??? Backdrop                  fills the available viewport
-??? frame                     centered 480 ? 900 logical coordinates
-?   ??? GameCanvas            arena and decorative feedback
-?   ??? layer                 native menu / HUD / overlay controls
-??? SoundBank                 six reusable audio voices
-??? ConfirmationDialog        transient, when resetting progress
+├── Backdrop                  fills the available viewport
+├── frame                     centered 480 × 900 logical coordinates
+│   ├── GameCanvas            arena and decorative feedback
+│   └── layer                 native menu / HUD / overlay controls
+├── SoundBank                 six reusable audio voices
+└── ConfirmationDialog        transient, when resetting progress
 ```
 
 ```mermaid
@@ -266,9 +266,9 @@ A color check only at a frame boundary can be unfair: the orb can hit a differen
 the step's start and end. `GateRules.crossing_time()` interpolates the actual crossing instant:
 
 ```text
-contact height = stage gap + contact index ? 54 - orb radius (11)
+contact height = stage gap + contact index × 54 - orb radius (11)
 fraction       = clamp((height - previous altitude) / max(next altitude - previous altitude, 0.00001), 0, 1)
-crossing time  = elapsed at end of step - step duration + fraction ? step duration
+crossing time  = elapsed at end of step - step duration + fraction × step duration
 success        = pulse is open at crossing time AND sampled color equals orb color
 ```
 
@@ -319,9 +319,9 @@ nonempty stages, known kinds, bounded gaps/speeds and duplicate stage signatures
 | Level | `id`, `name`, `world`, `subtitle`, `par`, `start_color`, `stages` |
 | Stage | `kind`, `gap`, `speed`, `phase`, `offset`, `color`, `checkpoint`; optional `width`, `drift` |
 
-`gap` and `drift` use logical distances. Shared phase is `time ? speed + phase`; `speed` is an
-angular phase rate and `phase` is in radians. Identity indices and `offset` are 0?3; the UI shows
-1?4. `color` matters when a switch changes the orb. `width` is a pulse duty fraction. Routes are
+`gap` and `drift` use logical distances. Shared phase is `time × speed + phase`; `speed` is an
+angular phase rate and `phase` is in radians. Identity indices and `offset` are 0–3; the UI shows
+1–4. `color` matters when a switch changes the orb. `width` is a pulse duty fraction. Routes are
 explicit content, not renamed runtime-generated templates.
 
 For example, level 1 is **A Small Beginning**, starts as cyan/index 0, has a 32-second par and
@@ -365,7 +365,7 @@ creation too; disabled controls are not the only check.
 stars = 3 when failures == 0 and elapsed <= par
         otherwise 2 when failures <= 2
         otherwise 1
-score = max(100, stage count ? 1000 + stars ? 500 - floor(elapsed ? 10) - failures ? 200)
+score = max(100, stage count × 1000 + stars × 500 - floor(elapsed × 10) - failures × 200)
 ```
 
 For positive elapsed time the implementation's integer conversion acts as the floor shown.
@@ -465,7 +465,7 @@ There is no cloud sync or export/import UI.
 
 ### Layout and visual identity
 
-The portrait arena is 480 ? 900 logical units. `RushApp._layout()` uses the smaller viewport
+The portrait arena is 480 × 900 logical units. `RushApp._layout()` uses the smaller viewport
 scale factor and centers the frame, including in a landscape desktop window. `Backdrop` fills
 the available window. `RushSkin` owns palette/font/control tokens; `Glyph` owns geometric icons.
 There are ten dark world palettes and no light-theme setting. An unused `light_theme` save
@@ -539,7 +539,7 @@ implying remote commits or human testing that did not occur.
 |---|---|---|
 | Rules and first route | Gate sampling, impulse, swept crossing, fixed-step motion | Correct/wrong colors and varied frame-rate replay |
 | World 1 and local shell | Native home/play/settings, route schema, saves/checkpoints | Registry checks, real-file roundtrips, corruption and migration |
-| Campaign expansion | Explicit worlds 2?10, mechanics and progression | 100 distinct authored layouts and actual-physics route search |
+| Campaign expansion | Explicit worlds 2–10, mechanics and progression | 100 distinct authored layouts and actual-physics route search |
 | Presentation refinement | Themes, gate painting, trails/shatter, chimes, result feedback | Rendered screens and every-world practice journeys |
 | Accessibility and robustness | 200% layout, labels, adaptive budgets, timing perturbation | Operational large-text/contrast, retry and tolerance tools |
 | Native release | Windows/debug/signed exports, privacy/signature audits, packaging | Signed emulator runs and extracted-source check/test/quality/build |

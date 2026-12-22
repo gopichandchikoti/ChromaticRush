@@ -6,10 +6,9 @@ Chromatic Rush is a native, offline arcade game about timing an orb through movi
 One input controls the action, while **100 authored levels across 10 worlds** introduce new ways
 to read a pattern, choose a launch and recover from a missed beat. Built with **Godot 4.7.2 and
 typed GDScript**, it runs on Android with a Windows desktop preview.
-**Live demo:** https://chromatic-rush.vercel.app
 
-[How to run](#how-to-run) ? [How to play](#how-to-play) ? [What makes it fun](#what-makes-it-fun) ?
-[Architecture and flowcharts](docs/ARCHITECTURE.md) ? [Release evidence](docs/RELEASE.md)
+[How to run](#how-to-run) · [How to play](#how-to-play) · [What makes it fun](#what-makes-it-fun) ·
+[Architecture and flowcharts](docs/ARCHITECTURE.md) · [Release evidence](docs/RELEASE.md)
 
 | Home | In play |
 |---|---|
@@ -59,7 +58,7 @@ unsigned. Exact hashes, SDK declarations and signing evidence are in [RELEASE.md
 With Android platform-tools and USB debugging already configured, install to your selected device:
 
 ```powershell
-Set-Location -LiteralPath 'E:\New repos for portfolio\ChromaticRush'
+Set-Location -LiteralPath 'C:\path\to\ChromaticRush'
 adb devices -l
 adb -s YOUR_DEVICE_SERIAL install -r .\builds\chromatic-rush-1.0.0-release.apk
 ```
@@ -75,7 +74,7 @@ the pinned portable Godot engine outside the repository and verifies its downloa
 If you extracted the source elsewhere, change the first path to that directory.
 
 ```powershell
-Set-Location -LiteralPath 'E:\New repos for portfolio\ChromaticRush'
+Set-Location -LiteralPath 'C:\path\to\ChromaticRush'
 .\scripts\bootstrap.ps1 -SkipTemplates
 $env:GODOT_BIN = "$env:LOCALAPPDATA\Programs\CodexDevTools\godot\Godot_v4.7.2-stable_win64_console.exe"
 & $env:GODOT_BIN --path .
@@ -158,8 +157,8 @@ Three stars require **zero failures and a time at or below par**. If that condit
 up to two failures earn two stars; three or more earn one. Best stars, score and time are retained
 independently, so improving one field cannot erase a better result in another.
 
-Use **Worlds 01?10** to revisit unlocked standard routes, or **Practice** to try a later chapter.
-In **SET ? Records + achievements**, inspect standard achievement progress. Settings also include
+Use **Worlds 01–10** to revisit unlocked standard routes, or **Practice** to try a later chapter.
+In **SET → Records + achievements**, inspect standard achievement progress. Settings also include
 **How to play**, the in-app guide.
 
 ### Settings and comfort
@@ -181,16 +180,16 @@ been established. See [accessibility verification](docs/RELEASE.md#accessibility
 
 | Routes | World | Campaign idea |
 |---|---|---|
-| 01?10 | First Light | Learn rings, sliding bands and patient launches. |
-| 11?20 | Tidal Circuit | Read pendulums and easing. |
-| 21?30 | Prism Orchard | Adapt after color switches. |
-| 31?40 | Pulse Foundry | Combine a matching color with an open pulse. |
-| 41?50 | Glass Relay | Sustain lift through chained contacts. |
-| 51?60 | Inverse Sky | Follow descending reverse fields. |
-| 61?70 | Ember Archive | Revisit familiar mechanics in new orders. |
-| 71?80 | Ion Cathedral | Handle longer, denser relays. |
-| 81?90 | Velvet Paradox | Read timing contrasts and mixed direction. |
-| 91?100 | White Horizon | Bring the full set of mechanics together. |
+| 01–10 | First Light | Learn rings, sliding bands and patient launches. |
+| 11–20 | Tidal Circuit | Read pendulums and easing. |
+| 21–30 | Prism Orchard | Adapt after color switches. |
+| 31–40 | Pulse Foundry | Combine a matching color with an open pulse. |
+| 41–50 | Glass Relay | Sustain lift through chained contacts. |
+| 51–60 | Inverse Sky | Follow descending reverse fields. |
+| 61–70 | Ember Archive | Revisit familiar mechanics in new orders. |
+| 71–80 | Ion Cathedral | Handle longer, denser relays. |
+| 81–90 | Velvet Paradox | Read timing contrasts and mixed direction. |
+| 91–100 | White Horizon | Bring the full set of mechanics together. |
 
 [LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md) lists individual routes and authored intent.
 [balancing and performance](docs/RELEASE.md#balancing-and-performance) explains the automated timing-tolerance and retry analysis.
@@ -253,17 +252,17 @@ simulation; the renderer reads it. The route harness drives those same productio
 
 ```text
 ChromaticRush/
-??? project.godot, main.tscn, export_presets.cfg
-??? assets/             Original icon/geometry identity, fonts and license notices
-??? data/worlds/        Ten JSON worlds; 100 authored levels and 486 stages
-??? src/app.gd          Navigation, input and persistence coordination
-??? src/domain/        Registry, gate sampling, fixed-step run simulation
-??? src/services/      Saves/migration, synthesized audio/haptics, accessibility adapter
-??? src/ui/            Native menus/HUD, drawing, effects, world themes and large-text views
-??? tests/             Rules, real-file saves, routes, UI/accessibility and rendering tools
-??? scripts/           Bootstrap, checks, quality gates, balancing, exports and packaging
-??? docs/              Design, architecture, content, test and release evidence
-??? .github/workflows/ Windows verification/build workflow
+├── project.godot, main.tscn, export_presets.cfg
+├── assets/             Original icon/geometry identity, fonts and license notices
+├── data/worlds/        Ten JSON worlds; 100 authored levels and 486 stages
+├── src/app.gd          Navigation, input and persistence coordination
+├── src/domain/        Registry, gate sampling, fixed-step run simulation
+├── src/services/      Saves/migration, synthesized audio/haptics, accessibility adapter
+├── src/ui/            Native menus/HUD, drawing, effects, world themes and large-text views
+├── tests/             Rules, real-file saves, routes, UI/accessibility and rendering tools
+├── scripts/           Bootstrap, checks, quality gates, balancing, exports and packaging
+├── docs/              Design, architecture, content, test and release evidence
+└── .github/workflows/ Windows verification/build workflow
 ```
 
 Start with the **[architecture and development guide](docs/ARCHITECTURE.md)** for module ownership,
