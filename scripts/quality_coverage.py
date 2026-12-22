@@ -62,13 +62,17 @@ def execute(project: Path, suite: Path, render: bool) -> Path:
     args = [str(ENGINE), "--path", str(project), "--script", "res://tests/" + suite.name]
     if not render:
         args.insert(1, "--headless")
-    elif suite.stem in {"test_ui", "test_worlds"}:
+    else:
+        # ANGLE draws through Direct3D, so this also runs on machines without a graphics card, such as CI.
+        args[1:1] = ["--rendering-driver", "opengl3_angle"]
         args.extend(["--", "--capture"])
     process = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env,
                              timeout=300, check=False)
     log = process.stdout + process.stderr
     output.with_suffix(".log").write_text(log, encoding="utf-8")
-    assert process.returncode == 0 and "SCRIPT ERROR:" not in log and "ERROR:" not in log, str(output.with_suffix(".log"))
+    if process.returncode != 0 or "ERROR:" in log:
+        print(log[-6000:], flush=True)
+        raise SystemExit(f"{suite.name} failed (exit {process.returncode}). Log: {output.with_suffix('.log')}")
     assert output.is_file(), f"Collector produced no coverage data: {suite.name}"
     data = json.loads(output.read_text(encoding="utf-8"))
     assert not data.get("omitted"), f"Instrumentation omissions: {data['omitted']}"
