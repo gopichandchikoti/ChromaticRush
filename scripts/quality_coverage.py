@@ -64,7 +64,7 @@ def execute(project: Path, suite: Path, render: bool) -> Path:
         args.insert(1, "--headless")
     else:
         # ANGLE draws through Direct3D, so this also runs on machines without a graphics card, such as CI.
-        args[1:1] = ["--rendering-driver", "opengl3_angle"]
+        args[1:1] = ["--rendering-driver", "opengl3_angle", "--audio-driver", "Dummy"]
         args.extend(["--", "--capture"])
     process = subprocess.run(args, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env,
                              timeout=300, check=False)
